@@ -232,16 +232,15 @@
     .tag { padding: 2px 5px; border: 1px solid #000; background: #ffffa0; font: 11px "Courier New", monospace; }
     .profile-grid { display: grid; grid-template-columns: 68px 1fr; gap: 10px; align-items: start; }
     .avatar {
-      display: grid;
-      place-items: center;
+      display: block;
       width: 64px;
       height: 64px;
+      overflow: hidden;
       border: 2px solid;
       border-color: var(--white) var(--dark) var(--dark) var(--white);
       background: #000080;
-      color: #fff;
-      font: bold 20px "Courier New", monospace;
-      text-shadow: 2px 2px #000;
+      object-fit: cover;
+      object-position: center;
     }
     .list-view { border: 2px solid; border-color: var(--gray) var(--white) var(--white) var(--gray); background: #fff; }
     .list-heading { display: grid; grid-template-columns: 1fr auto; padding: 3px 5px; border-bottom: 1px solid var(--gray); background: var(--chrome); font-size: 11px; }
@@ -390,7 +389,7 @@
           </header>
           <div class="window-body">
             <div class="profile-grid">
-              <div class="avatar" aria-hidden="true">SZ</div>
+              <img class="avatar" src="avatar.jpg" alt="Аватар shazyyy" width="64" height="64">
               <div>
                 <h1>shazyyy</h1>
                 <p class="lead">Ангелина Николаева</p>
