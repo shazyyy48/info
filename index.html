@@ -7,6 +7,21 @@
   <meta name="description" content="shazyyy — Blue Team, криптография, форензика, OSINT и CTF. Команда n0logs_n0crime [NLNC].">
   <title>shazyyy — desktop info</title>
   <style>
+    @font-face {
+      font-family: "Epilepsy Sans";
+      src: url("epilepsy-sans/EpilepsySans.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Epilepsy Sans";
+      src: url("epilepsy-sans/EpilepsySansBold.ttf") format("truetype");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
     :root {
       --desktop: #008080;
       --chrome: #c0c0c0;
@@ -29,7 +44,7 @@
       overflow-x: hidden;
       background: var(--desktop);
       color: var(--ink);
-      font: 12px/1.35 Tahoma, "MS Sans Serif", Arial, sans-serif;
+      font: 12px/1.35 "Epilepsy Sans", Tahoma, "MS Sans Serif", Arial, sans-serif;
     }
     button, a, input { font: inherit; }
     button { color: inherit; }
@@ -85,6 +100,10 @@
       height: 32px;
       filter: drop-shadow(2px 2px 0 #000);
     }
+    @keyframes icon-bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
     .pixel-icon.folder {
       margin-top: 5px;
       height: 22px;
@@ -103,7 +122,7 @@
       border: 2px solid #000;
       border-bottom: 0;
     }
-    .pixel-icon.computer { background: #000080; border: 3px solid #dfdfdf; box-shadow: inset 2px 2px #fff, inset -2px -2px #808080, 2px 2px #000; }
+    .pixel-icon.computer { background: #000080; border: 3px solid #dfdfdf; box-shadow: inset 2px 2px #fff, inset -2px -2px #808080, 2px 2px #000; animation: icon-bob 2.8s ease-in-out infinite; }
     .pixel-icon.computer::after { content: ""; position: absolute; left: 9px; bottom: -7px; width: 12px; height: 5px; background: #c0c0c0; border: 2px solid #000; }
     .pixel-icon.notepad { background: #ffffa0; border: 2px solid #000; box-shadow: 4px 0 #000080, 2px 2px #000; }
     .pixel-icon.notepad::before { content: ""; position: absolute; left: 4px; right: 4px; top: 8px; height: 2px; background: #000080; box-shadow: 0 5px #000080, 0 10px #000080; }
@@ -141,6 +160,15 @@
       border-color: var(--white) var(--dark) var(--dark) var(--white);
       background: var(--chrome);
       box-shadow: 2px 2px 0 #000;
+      animation: window-pop .32s ease-out both;
+    }
+    .window:nth-child(2) .window-shell { animation-delay: .06s; }
+    .window:nth-child(3) .window-shell { animation-delay: .12s; }
+    .window:nth-child(4) .window-shell { animation-delay: .18s; }
+    .window:nth-child(5) .window-shell { animation-delay: .24s; }
+    @keyframes window-pop {
+      from { opacity: 1; transform: translateY(7px); }
+      to { opacity: 1; transform: translateY(0); }
     }
     .titlebar {
       display: flex;
@@ -149,10 +177,16 @@
       min-height: 22px;
       padding: 3px 3px 3px 5px;
       background: linear-gradient(90deg, var(--navy), var(--blue));
+      background-size: 150% 100%;
       color: #fff;
       font-weight: bold;
       line-height: 1;
       user-select: none;
+      animation: titlebar-shimmer 7s ease-in-out infinite alternate;
+    }
+    @keyframes titlebar-shimmer {
+      from { background-position: 0 0; }
+      to { background-position: 100% 0; }
     }
     .titlebar[aria-label] { cursor: default; }
     .titlebar-name { display: flex; align-items: center; gap: 5px; min-width: 0; flex: 1; }
@@ -241,7 +275,15 @@
       width: 50px;
       height: 66px;
       transform: rotate(10deg);
+      transform-origin: center;
+      animation: clip-wiggle 3.5s ease-in-out infinite;
       filter: drop-shadow(2px 2px 0 #000);
+    }
+    @keyframes clip-wiggle {
+      0%, 86%, 100% { transform: rotate(10deg); }
+      90% { transform: rotate(17deg); }
+      94% { transform: rotate(5deg); }
+      98% { transform: rotate(12deg); }
     }
     .paperclip::before, .paperclip::after { content: ""; position: absolute; border: 5px solid #bdbdbd; border-radius: 18px; }
     .paperclip::before { left: 13px; top: 2px; width: 22px; height: 58px; border-bottom-color: transparent; }
@@ -352,10 +394,9 @@
               <div>
                 <h1>shazyyy</h1>
                 <p class="lead">Ангелина Николаева</p>
-                <p class="muted">Blue Team · пользователь готов</p>
+                <p class="muted">Blue Team</p>
               </div>
             </div>
-            <div class="status-line" style="margin-top: 12px;">Состояние: <b>online</b> · любимая система: Windows 95</div>
           </div>
         </div>
       </section>
