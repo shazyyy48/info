@@ -1,198 +1,550 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title># shazyyy info #</title>
-<meta name="description" content="shazyyy: Blue Team, криптография, форензика, OSINT, CTF. Команда NLNC.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:#fff;color:#000;font:600 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:700px;margin:0 auto;padding:max(24px,env(safe-area-inset-top)) 14px max(40px,env(safe-area-inset-bottom))}
-.blk{display:flex;gap:22px;align-items:center;justify-content:space-between;border:2px solid #000;border-radius:10px;padding:clamp(18px,4vw,30px);background:#fff}
-.txt{flex:1;min-width:0}
-.step{display:inline-block;border:1.5px solid #000;border-radius:99px;padding:0 10px;font-size:13px;line-height:1.7;margin-bottom:10px}
-h1{font-size:clamp(44px,12vw,72px);line-height:1;margin:0 0 6px;letter-spacing:-.03em;font-weight:600}
-h2{font-size:26px;line-height:1.2;margin:0 0 8px;letter-spacing:-.01em;font-weight:600}
-p{margin:0 0 8px}
-.sub{font-size:21px}
-ul{margin:0;padding-left:22px}
-li{margin:2px 0}
-li::marker{color:#999}
-a{color:#000;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
-a:hover,a:focus-visible{background:#000;color:#fff;outline:0}
-.grey{color:#777;font-size:14px}
-.mxw{flex:none;text-align:center}
-.mx{display:grid;grid-template-columns:repeat(4,30px);gap:0;border:2px solid #000}
-.mx i{font-style:normal;width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-size:12px;border:.5px solid #bbb;background:#fff;transition:background .15s,color .15s}
-.mx i.f{background:#000;color:#fff}
-.cap{font-size:12px;color:#777;margin-top:6px}
-.ar{position:relative;height:60px;display:flex;justify-content:center}
-.ar svg{width:24px;height:60px;overflow:visible}
-.ar line{stroke:#000;stroke-width:2.5;stroke-dasharray:6 6;animation:flow .7s linear infinite}
-@keyframes flow{to{stroke-dashoffset:-12}}
-.ar span{position:absolute;left:calc(50% + 24px);top:18px;font-size:14px;color:#777}
-.ct{font-size:clamp(15px,4.4vw,22px);letter-spacing:.04em;word-break:break-all;font-variant-numeric:tabular-nums;margin:0 0 8px}
-footer{margin-top:26px;font-size:14px;color:#777;text-align:center}
-@media(max-width:600px){body{font-size:16px}.blk{flex-direction:column;align-items:flex-start}.mxw{align-self:center}}
-@media(prefers-reduced-motion:reduce){.ar line{animation:none}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#008080">
+  <meta name="description" content="shazyyy — Blue Team, криптография, форензика, OSINT и CTF. Команда n0logs_n0crime [NLNC].">
+  <title>shazyyy — desktop info</title>
+  <style>
+    :root {
+      --desktop: #008080;
+      --chrome: #c0c0c0;
+      --face: #dfdfdf;
+      --white: #fff;
+      --gray: #808080;
+      --dark: #000;
+      --navy: #000080;
+      --blue: #1084d0;
+      --ink: #101010;
+      --focus: #ffff00;
+      --gap: 8px;
+    }
+
+    * { box-sizing: border-box; }
+    html { min-width: 280px; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: var(--desktop);
+      color: var(--ink);
+      font: 12px/1.35 Tahoma, "MS Sans Serif", Arial, sans-serif;
+    }
+    button, a, input { font: inherit; }
+    button { color: inherit; }
+    a { color: #000080; }
+    a:hover { color: #fff; background: #000080; }
+    a:focus-visible, button:focus-visible {
+      outline: 1px dotted var(--focus);
+      outline-offset: 2px;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    ul { margin: 0; padding-left: 20px; }
+    li { margin: 3px 0; }
+
+    .desktop {
+      position: relative;
+      min-height: 100vh;
+      padding: 18px 20px 52px;
+      background: var(--desktop);
+    }
+
+    .desktop-icons {
+      position: absolute;
+      z-index: 1;
+      top: 16px;
+      left: 14px;
+      display: grid;
+      gap: 17px;
+      width: 76px;
+    }
+    .desktop-icon {
+      display: grid;
+      justify-items: center;
+      gap: 3px;
+      width: 76px;
+      padding: 3px 2px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #fff;
+      cursor: pointer;
+      text-align: center;
+      text-shadow: 1px 1px #000;
+    }
+    .desktop-icon:hover, .desktop-icon:focus-visible {
+      border-color: #fff;
+      background: #000080;
+      outline: none;
+    }
+    .desktop-icon span:last-child { max-width: 76px; overflow-wrap: anywhere; }
+    .pixel-icon {
+      position: relative;
+      display: inline-block;
+      width: 32px;
+      height: 32px;
+      filter: drop-shadow(2px 2px 0 #000);
+    }
+    .pixel-icon.folder {
+      margin-top: 5px;
+      height: 22px;
+      background: #ffff00;
+      border: 2px solid #000;
+      border-top: 0;
+    }
+    .pixel-icon.folder::before {
+      content: "";
+      position: absolute;
+      left: -2px;
+      top: -6px;
+      width: 14px;
+      height: 7px;
+      background: #ffff00;
+      border: 2px solid #000;
+      border-bottom: 0;
+    }
+    .pixel-icon.computer { background: #000080; border: 3px solid #dfdfdf; box-shadow: inset 2px 2px #fff, inset -2px -2px #808080, 2px 2px #000; }
+    .pixel-icon.computer::after { content: ""; position: absolute; left: 9px; bottom: -7px; width: 12px; height: 5px; background: #c0c0c0; border: 2px solid #000; }
+    .pixel-icon.notepad { background: #ffffa0; border: 2px solid #000; box-shadow: 4px 0 #000080, 2px 2px #000; }
+    .pixel-icon.notepad::before { content: ""; position: absolute; left: 4px; right: 4px; top: 8px; height: 2px; background: #000080; box-shadow: 0 5px #000080, 0 10px #000080; }
+    .pixel-icon.github { background: #111; border-radius: 50%; border: 3px solid #fff; box-shadow: 2px 2px #000; }
+    .pixel-icon.github::before { content: "⌁"; position: absolute; inset: 1px; color: #fff; font-size: 22px; line-height: 22px; text-align: center; }
+
+    .workspace {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(280px, 1.08fr) minmax(260px, .92fr);
+      grid-template-areas:
+        "profile skills"
+        "team education"
+        "team links";
+      gap: 14px;
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 12px 4px 22px 88px;
+    }
+    .window { min-width: 0; }
+    .window.is-maximized { position: fixed; z-index: 12; inset: 10px 10px 40px; }
+    .window.is-maximized .window-shell { height: 100%; display: flex; flex-direction: column; }
+    .window.is-maximized .window-body { flex: 1; overflow: auto; }
+    .window.profile { grid-area: profile; }
+    .window.skills { grid-area: skills; }
+    .window.team { grid-area: team; }
+    .window.education { grid-area: education; }
+    .window.links { grid-area: links; }
+    .window.is-hidden { display: none; }
+    .window.is-minimized .window-body { display: none; }
+
+    .window-shell {
+      border: 2px solid;
+      border-color: var(--white) var(--dark) var(--dark) var(--white);
+      background: var(--chrome);
+      box-shadow: 2px 2px 0 #000;
+    }
+    .titlebar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 22px;
+      padding: 3px 3px 3px 5px;
+      background: linear-gradient(90deg, var(--navy), var(--blue));
+      color: #fff;
+      font-weight: bold;
+      line-height: 1;
+      user-select: none;
+    }
+    .titlebar[aria-label] { cursor: default; }
+    .titlebar-name { display: flex; align-items: center; gap: 5px; min-width: 0; flex: 1; }
+    .titlebar-name span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .titlebar-icon { width: 14px; height: 14px; flex: 0 0 14px; background: #ffff00; border: 1px solid #000; box-shadow: inset 2px 2px #fff; }
+    .titlebar-icon.blue { background: #000080; }
+    .titlebar-icon.green { background: #008000; }
+    .titlebar-icon.red { background: #800000; }
+    .window-controls { display: flex; gap: 2px; }
+    .window-control, .task-button, .start-button, .menu-item {
+      border: 2px solid;
+      border-color: var(--white) var(--dark) var(--dark) var(--white);
+      background: var(--face);
+      cursor: pointer;
+    }
+    .window-control {
+      display: grid;
+      place-items: center;
+      width: 18px;
+      height: 16px;
+      padding: 0;
+      color: #000;
+      font: bold 12px/11px Arial, sans-serif;
+    }
+    .window-control:active, .task-button:active, .start-button:active, .menu-item:active,
+    .window-control[aria-pressed="true"] { border-color: var(--dark) var(--white) var(--white) var(--dark); }
+    .window-body {
+      padding: 12px;
+      border-top: 1px solid var(--gray);
+      background: #fff;
+    }
+    .window-body.gray { background: var(--chrome); }
+    .window-body > :last-child { margin-bottom: 0; }
+    .window-body h1 { margin-bottom: 2px; color: #000; font-size: clamp(28px, 5vw, 44px); line-height: 1; letter-spacing: -1px; }
+    .window-body h2 { margin-bottom: 7px; font-size: 17px; line-height: 1.15; }
+    .window-body h3 { margin-bottom: 4px; font-size: 13px; }
+    .lead { margin-bottom: 10px; font-size: 15px; }
+    .muted { color: #444; font-size: 11px; }
+    .status-line { padding: 3px 5px; border: 2px solid; border-color: var(--gray) var(--white) var(--white) var(--gray); background: var(--chrome); font-size: 11px; }
+    .bevel-inset { padding: 8px; border: 2px solid; border-color: var(--gray) var(--white) var(--white) var(--gray); background: #fff; }
+    .bevel-outset { padding: 8px; border: 2px solid; border-color: var(--white) var(--gray) var(--gray) var(--white); background: var(--face); }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 5px; margin: 9px 0 0; }
+    .tag { padding: 2px 5px; border: 1px solid #000; background: #ffffa0; font: 11px "Courier New", monospace; }
+    .profile-grid { display: grid; grid-template-columns: 68px 1fr; gap: 10px; align-items: start; }
+    .avatar {
+      display: grid;
+      place-items: center;
+      width: 64px;
+      height: 64px;
+      border: 2px solid;
+      border-color: var(--white) var(--dark) var(--dark) var(--white);
+      background: #000080;
+      color: #fff;
+      font: bold 20px "Courier New", monospace;
+      text-shadow: 2px 2px #000;
+    }
+    .list-view { border: 2px solid; border-color: var(--gray) var(--white) var(--white) var(--gray); background: #fff; }
+    .list-heading { display: grid; grid-template-columns: 1fr auto; padding: 3px 5px; border-bottom: 1px solid var(--gray); background: var(--chrome); font-size: 11px; }
+    .list-view ul { padding: 6px 21px 7px; }
+    .list-view li::marker { color: #000080; }
+    .organizer { color: #800000; font-size: 11px; }
+    .language-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 4px 5px; border-bottom: 1px solid #c0c0c0; }
+    .language-row:last-child { border-bottom: 0; }
+    .language-row span:last-child { color: #444; }
+    .toolbar { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 9px; }
+    .toolbar-button { padding: 3px 8px; border: 2px solid; border-color: var(--white) var(--dark) var(--dark) var(--white); background: var(--face); cursor: pointer; }
+    .toolbar-button:active { border-color: var(--dark) var(--white) var(--white) var(--dark); }
+    .github-link { display: flex; align-items: center; gap: 10px; color: #000; text-decoration: none; }
+    .github-link:hover { color: #fff; }
+    .github-link .pixel-icon { flex: 0 0 32px; }
+
+    .clippy {
+      position: fixed;
+      z-index: 8;
+      right: 24px;
+      bottom: 48px;
+      display: grid;
+      grid-template-columns: 54px minmax(150px, 210px);
+      align-items: end;
+      gap: 8px;
+      max-width: 278px;
+      pointer-events: none;
+    }
+    .paperclip {
+      position: relative;
+      width: 50px;
+      height: 66px;
+      transform: rotate(10deg);
+      filter: drop-shadow(2px 2px 0 #000);
+    }
+    .paperclip::before, .paperclip::after { content: ""; position: absolute; border: 5px solid #bdbdbd; border-radius: 18px; }
+    .paperclip::before { left: 13px; top: 2px; width: 22px; height: 58px; border-bottom-color: transparent; }
+    .paperclip::after { left: 20px; top: 11px; width: 10px; height: 42px; border-top-color: transparent; border-bottom-color: transparent; }
+    .clippy-note {
+      position: relative;
+      padding: 8px 9px;
+      border: 2px solid;
+      border-color: var(--white) var(--dark) var(--dark) var(--white);
+      background: #ffffc0;
+      color: #000;
+      font-size: 11px;
+      box-shadow: 2px 2px 0 #000;
+    }
+    .clippy-note::after { content: ""; position: absolute; left: -8px; bottom: 8px; width: 8px; height: 8px; background: #ffffc0; border-left: 2px solid #fff; border-bottom: 2px solid #000; transform: skewY(-35deg); }
+
+    .start-menu {
+      position: fixed;
+      z-index: 20;
+      left: 3px;
+      bottom: 31px;
+      display: none;
+      width: 218px;
+      border: 2px solid;
+      border-color: var(--white) var(--dark) var(--dark) var(--white);
+      background: var(--chrome);
+      box-shadow: 2px 2px 0 #000;
+    }
+    .start-menu.open { display: block; }
+    .start-rail { display: flex; align-items: center; height: 34px; padding: 0 8px; background: var(--navy); color: #fff; font-weight: bold; }
+    .start-rail b { font-size: 15px; }
+    .menu-list { padding: 4px; }
+    .menu-item { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 31px; padding: 4px 7px; border-color: transparent; background: transparent; text-align: left; }
+    .menu-item:hover, .menu-item:focus-visible { border-color: transparent; background: var(--navy); color: #fff; outline: none; }
+    .menu-item .mini-icon { display: inline-grid; place-items: center; width: 21px; height: 21px; border: 1px solid #000; background: #ffff00; color: #000; font-weight: bold; }
+    .menu-separator { height: 1px; margin: 4px 2px; background: var(--gray); border-bottom: 1px solid var(--white); }
+
+    .taskbar {
+      position: fixed;
+      z-index: 30;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      height: 31px;
+      padding: 3px 4px;
+      border-top: 2px solid var(--white);
+      background: var(--chrome);
+    }
+    .start-button { display: flex; align-items: center; gap: 4px; height: 25px; padding: 2px 8px 2px 5px; font-weight: bold; }
+    .start-logo { width: 16px; height: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 1px; transform: skewY(-8deg); }
+    .start-logo i { background: #ff0000; }.start-logo i:nth-child(2) { background: #00a000; }.start-logo i:nth-child(3) { background: #0000ff; }.start-logo i:nth-child(4) { background: #ffff00; }
+    .task-button { overflow: hidden; width: min(164px, 22vw); height: 25px; padding: 2px 8px; text-align: left; text-overflow: ellipsis; white-space: nowrap; }
+    .task-button[aria-pressed="true"] { border-color: var(--dark) var(--white) var(--white) var(--dark); }
+    .tray { display: flex; align-items: center; gap: 7px; height: 25px; margin-left: auto; padding: 2px 8px; border: 2px solid; border-color: var(--gray) var(--white) var(--white) var(--gray); white-space: nowrap; }
+    .tray-dot { width: 8px; height: 8px; background: #00a000; border: 1px solid #000; }
+
+    @media (max-width: 900px) {
+      .desktop { padding-left: 12px; padding-right: 12px; }
+      .desktop-icons { display: none; }
+      .workspace { padding-left: 0; grid-template-columns: 1fr 1fr; grid-template-areas: "profile skills" "team education" "links links"; }
+    }
+    @media (max-width: 640px) {
+      body { font-size: 13px; }
+      .desktop { padding: 8px 6px 48px; }
+      .workspace { display: flex; flex-direction: column; gap: 10px; padding: 0; }
+      .window { width: 100%; }
+      .window.is-maximized { inset: 6px 6px 38px; }
+      .window.profile { order: 1; }.window.skills { order: 2; }.window.team { order: 3; }.window.education { order: 4; }.window.links { order: 5; }
+      .window-body { padding: 10px; }
+      .window-body h1 { font-size: 34px; }
+      .profile-grid { grid-template-columns: 56px 1fr; gap: 8px; }
+      .avatar { width: 54px; height: 54px; font-size: 16px; }
+      .clippy { position: relative; right: auto; bottom: auto; display: flex; align-items: flex-end; gap: 5px; max-width: 100%; margin: 0 4px 8px auto; transform: none; }
+      .paperclip { flex: 0 0 40px; transform: rotate(10deg) scale(.85); transform-origin: bottom center; }
+      .clippy-note { max-width: 190px; }
+      .task-button { width: 38px; padding: 2px 5px; font-size: 0; }
+      .task-button::first-letter { font-size: 13px; }
+      .tray { gap: 4px; padding: 2px 5px; font-size: 11px; }
+      .start-menu { left: 2px; bottom: 31px; width: min(218px, calc(100vw - 12px)); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+  </style>
 </head>
 <body>
-<main>
+  <div class="desktop">
+    <nav class="desktop-icons" aria-label="Ярлыки рабочего стола">
+      <button class="desktop-icon" type="button" data-open="profile"><span class="pixel-icon computer" aria-hidden="true"></span><span>Мой профиль</span></button>
+      <button class="desktop-icon" type="button" data-open="team"><span class="pixel-icon folder" aria-hidden="true"></span><span>CTF archive</span></button>
+      <button class="desktop-icon" type="button" data-open="skills"><span class="pixel-icon notepad" aria-hidden="true"></span><span>Заметки</span></button>
+      <a class="desktop-icon" href="https://github.com/shazyyy48" target="_blank" rel="noopener"><span class="pixel-icon github" aria-hidden="true"></span><span>GitHub</span></a>
+    </nav>
 
-<section class="blk" data-mx="0">
-  <div class="txt">
-    <span class="step">plaintext</span>
-    <h1>shazyyy</h1>
-    <p class="sub">Ангелина Николаева</p>
-    <p class="grey">Blue Team · 16 символов превращаются в матрицу 4×4</p>
+    <main class="workspace" aria-label="Рабочий стол shazyyy">
+      <section class="window profile" data-window="profile" aria-labelledby="profile-title">
+        <div class="window-shell">
+          <header class="titlebar" id="profile-title">
+            <div class="titlebar-name"><span class="titlebar-icon" aria-hidden="true"></span><span>Мой профиль — shazyyy</span></div>
+            <div class="window-controls"><button class="window-control" type="button" data-action="minimize" aria-label="Свернуть окно">−</button><button class="window-control" type="button" data-action="maximize" aria-label="Развернуть окно">□</button><button class="window-control" type="button" data-action="close" aria-label="Закрыть окно">×</button></div>
+          </header>
+          <div class="window-body">
+            <div class="profile-grid">
+              <div class="avatar" aria-hidden="true">SZ</div>
+              <div>
+                <h1>shazyyy</h1>
+                <p class="lead">Ангелина Николаева</p>
+                <p class="muted">Blue Team · пользователь готов</p>
+              </div>
+            </div>
+            <div class="status-line" style="margin-top: 12px;">Состояние: <b>online</b> · любимая система: Windows 95</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="window skills" data-window="skills" aria-labelledby="skills-title">
+        <div class="window-shell">
+          <header class="titlebar" id="skills-title">
+            <div class="titlebar-name"><span class="titlebar-icon blue" aria-hidden="true"></span><span>Заметки.txt — Блокнот</span></div>
+            <div class="window-controls"><button class="window-control" type="button" data-action="minimize" aria-label="Свернуть окно">−</button><button class="window-control" type="button" data-action="maximize" aria-label="Развернуть окно">□</button><button class="window-control" type="button" data-action="close" aria-label="Закрыть окно">×</button></div>
+          </header>
+          <div class="window-body">
+            <div class="toolbar" aria-label="Панель инструментов"><button class="toolbar-button" type="button">Файл</button><button class="toolbar-button" type="button">Правка</button><button class="toolbar-button" type="button">Вид</button></div>
+            <h2>Чем я занимаюсь</h2>
+            <p>Blue Team. Увлекаюсь криптографией и форензикой, коммерческим OSINT, а также CTF-соревнованиями.</p>
+            <div class="tag-list" aria-label="Категории CTF"><span class="tag">web</span><span class="tag">stego</span><span class="tag">forensics</span><span class="tag">crypto</span><span class="tag">osint</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="window team" data-window="team" aria-labelledby="team-title">
+        <div class="window-shell">
+          <header class="titlebar" id="team-title">
+            <div class="titlebar-name"><span class="titlebar-icon green" aria-hidden="true"></span><span>CTF archive — Проводник</span></div>
+            <div class="window-controls"><button class="window-control" type="button" data-action="minimize" aria-label="Свернуть окно">−</button><button class="window-control" type="button" data-action="maximize" aria-label="Развернуть окно">□</button><button class="window-control" type="button" data-action="close" aria-label="Закрыть окно">×</button></div>
+          </header>
+          <div class="window-body">
+            <div class="bevel-inset">
+              <h2>Команда</h2>
+              <p><b>n0logs_n0crime [NLNC]</b></p>
+              <p class="muted">Участвую в CTF за NLNC.</p>
+            </div>
+            <h2 style="margin-top: 14px;">История CTF</h2>
+            <div class="list-view">
+              <div class="list-heading"><span>Название соревнования</span><span>Роль</span></div>
+              <ul>
+                <li>Russian CTF Cup 2025</li>
+                <li>Alfa CTF 2025</li>
+                <li>Alfa CTF 2026</li>
+                <li>TCTF 2024</li>
+                <li>Кубок CTF России 2026</li>
+                <li>Финал Кубка CTF России <span class="organizer">[организаторы]</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="window education" data-window="education" aria-labelledby="education-title">
+        <div class="window-shell">
+          <header class="titlebar" id="education-title">
+            <div class="titlebar-name"><span class="titlebar-icon red" aria-hidden="true"></span><span>Education — Сведения</span></div>
+            <div class="window-controls"><button class="window-control" type="button" data-action="minimize" aria-label="Свернуть окно">−</button><button class="window-control" type="button" data-action="maximize" aria-label="Развернуть окно">□</button><button class="window-control" type="button" data-action="close" aria-label="Закрыть окно">×</button></div>
+          </header>
+          <div class="window-body gray">
+            <h2>Образование и языки</h2>
+            <div class="list-view">
+              <ul>
+                <li>МШП, 2018–2022</li>
+                <li>Т-образование ИБ (ТШП), 2026</li>
+                <li>Основной состав сборной Москвы по ИБ, 2026</li>
+              </ul>
+            </div>
+            <h3 style="margin-top: 12px;">Языки</h3>
+            <div class="bevel-inset" aria-label="Языки">
+              <div class="language-row"><span>Русский</span><span>RU</span></div>
+              <div class="language-row"><span>Английский</span><span>EN</span></div>
+              <div class="language-row"><span>Польский</span><span>PL</span></div>
+              <div class="language-row"><span>Иврит</span><span>HE</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="window links" data-window="links" aria-labelledby="links-title">
+        <div class="window-shell">
+          <header class="titlebar" id="links-title">
+            <div class="titlebar-name"><span class="titlebar-icon" aria-hidden="true"></span><span>Ссылки — Internet Explorer</span></div>
+            <div class="window-controls"><button class="window-control" type="button" data-action="minimize" aria-label="Свернуть окно">−</button><button class="window-control" type="button" data-action="maximize" aria-label="Развернуть окно">□</button><button class="window-control" type="button" data-action="close" aria-label="Закрыть окно">×</button></div>
+          </header>
+          <div class="window-body">
+            <p class="muted">Адрес:</p>
+            <div class="bevel-inset"><a class="github-link" href="https://github.com/shazyyy48" target="_blank" rel="noopener"><span class="pixel-icon github" aria-hidden="true"></span><span><b>github.com/shazyyy48</b><br><span class="muted">Открыть профиль GitHub</span></span></a></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <aside class="clippy" aria-label="Совет от скрепки">
+      <div class="paperclip" aria-hidden="true"></div>
+      <p class="clippy-note">Похоже, вы открыли портфолио! Совет: нажмите «Пуск» или исследуйте окна рабочего стола.</p>
+    </aside>
   </div>
-  <div class="mxw"><div class="mx"></div><div class="cap">«shazyyy_NLNC_ctf»</div></div>
-</section>
 
-<div class="ar"><svg viewBox="0 0 24 60"><line x1="12" y1="0" x2="12" y2="46"/><path d="M4 42L12 56L20 42Z" fill="#000"/></svg><span>⊕ ключ команды</span></div>
+  <nav class="start-menu" id="start-menu" aria-label="Меню Пуск">
+    <div class="start-rail"><b>Windows</b>&nbsp; 95</div>
+    <div class="menu-list">
+      <button class="menu-item" type="button" data-open="profile"><span class="mini-icon">☺</span><span>Мой профиль</span></button>
+      <button class="menu-item" type="button" data-open="skills"><span class="mini-icon">✎</span><span>Навыки и интересы</span></button>
+      <button class="menu-item" type="button" data-open="team"><span class="mini-icon">▣</span><span>CTF archive</span></button>
+      <button class="menu-item" type="button" data-open="education"><span class="mini-icon">A</span><span>Образование</span></button>
+      <div class="menu-separator" role="separator"></div>
+      <a class="menu-item" href="https://github.com/shazyyy48" target="_blank" rel="noopener"><span class="mini-icon">↗</span><span>GitHub</span></a>
+    </div>
+  </nav>
 
-<section class="blk" data-mx="1">
-  <div class="txt">
-    <span class="step">AddRoundKey</span>
-    <h2>Команда</h2>
-    <p>Учавствую в CTF за <b style="font-weight:600">NLNC</b> — N0L0gs_N0Cr1me.</p>
-    <p class="grey">Ключ шифра: N0L0gs_N0Cr1me!!</p>
-  </div>
-  <div class="mxw"><div class="mx"></div><div class="cap">plaintext ⊕ key</div></div>
-</section>
+  <footer class="taskbar" aria-label="Панель задач">
+    <button class="start-button" id="start-button" type="button" aria-expanded="false" aria-controls="start-menu"><span class="start-logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Пуск</button>
+    <button class="task-button" type="button" data-task="profile" aria-pressed="true">Мой профиль</button>
+    <button class="task-button" type="button" data-task="skills" aria-pressed="true">Заметки.txt</button>
+    <button class="task-button" type="button" data-task="team" aria-pressed="true">CTF archive</button>
+    <div class="tray"><span class="tray-dot" aria-hidden="true"></span><span id="clock">00:00</span></div>
+  </footer>
 
-<div class="ar"><svg viewBox="0 0 24 60"><line x1="12" y1="0" x2="12" y2="46"/><path d="M4 42L12 56L20 42Z" fill="#000"/></svg><span>раунд 1</span></div>
+  <script>
+    (() => {
+      const menu = document.getElementById('start-menu');
+      const start = document.getElementById('start-button');
+      const windows = [...document.querySelectorAll('.window')];
+      const tasks = [...document.querySelectorAll('[data-task]')];
+      const maximizeOriginalParents = new WeakMap();
 
-<section class="blk" data-mx="2">
-  <div class="txt">
-    <span class="step">SubBytes</span>
-    <h2>Чем я занимаюсь</h2>
-    <p>Blue Team. Увлекаюсь криптографией и форензикой, коммерческим OSINT, а также CTF-соревнованиями: web, stego, forensics, crypto, osint.</p>
-  </div>
-  <div class="mxw"><div class="mx"></div><div class="cap">каждый байт → S-box</div></div>
-</section>
+      function getWindow(name) { return document.querySelector(`[data-window="${name}"]`); }
+      function syncTask(name) {
+        const win = getWindow(name);
+        const task = document.querySelector(`[data-task="${name}"]`);
+        if (!task || !win) return;
+        task.setAttribute('aria-pressed', String(!win.classList.contains('is-hidden')));
+      }
+      function openWindow(name) {
+        const win = getWindow(name);
+        if (!win) return;
+        win.classList.remove('is-hidden', 'is-minimized');
+        win.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        syncTask(name);
+        closeMenu();
+      }
+      function closeWindow(win) {
+        win.classList.add('is-hidden');
+        const name = win.dataset.window;
+        syncTask(name);
+      }
+      function closeMenu() {
+        menu.classList.remove('open');
+        start.setAttribute('aria-expanded', 'false');
+      }
 
-<div class="ar"><svg viewBox="0 0 24 60"><line x1="12" y1="0" x2="12" y2="46"/><path d="M4 42L12 56L20 42Z" fill="#000"/></svg></div>
+      document.querySelectorAll('[data-open]').forEach((button) => {
+        button.addEventListener('click', () => openWindow(button.dataset.open));
+      });
+      tasks.forEach((task) => {
+        task.addEventListener('click', () => {
+          const win = getWindow(task.dataset.task);
+          if (!win || win.classList.contains('is-hidden')) openWindow(task.dataset.task);
+          else if (win.classList.contains('is-minimized')) win.classList.remove('is-minimized');
+          else win.classList.add('is-minimized');
+          syncTask(task.dataset.task);
+        });
+      });
+      document.querySelectorAll('[data-action]').forEach((control) => {
+        control.addEventListener('click', () => {
+          const win = control.closest('.window');
+          if (!win) return;
+          const action = control.dataset.action;
+          if (action === 'close') closeWindow(win);
+          if (action === 'minimize') { win.classList.add('is-minimized'); syncTask(win.dataset.window); }
+          if (action === 'maximize') {
+            const isMaximized = win.classList.toggle('is-maximized');
+            control.setAttribute('aria-pressed', String(isMaximized));
+          }
+        });
+      });
+      start.addEventListener('click', () => {
+        const isOpen = menu.classList.toggle('open');
+        start.setAttribute('aria-expanded', String(isOpen));
+      });
+      document.addEventListener('click', (event) => {
+        if (!menu.contains(event.target) && !start.contains(event.target)) closeMenu();
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') closeMenu();
+      });
 
-<section class="blk" data-mx="3">
-  <div class="txt">
-    <span class="step">ShiftRows</span>
-    <h2>CTF</h2>
-    <ul>
-      <li>Russian CTF Cup 2025</li>
-      <li>Alfa CTF 2025</li>
-      <li>Alfa CTF 2026</li>
-      <li>TCTF 2024</li>
-    </ul>
-  </div>
-  <div class="mxw"><div class="mx"></div><div class="cap">строки сдвигаются</div></div>
-</section>
-
-<div class="ar"><svg viewBox="0 0 24 60"><line x1="12" y1="0" x2="12" y2="46"/><path d="M4 42L12 56L20 42Z" fill="#000"/></svg></div>
-
-<section class="blk" data-mx="4">
-  <div class="txt">
-    <span class="step">MixColumns</span>
-    <h2>Образование</h2>
-    <ul>
-      <li>МШП, 2018–2022</li>
-      <li>Т-образование ИБ (ТШП), 2026</li>
-      <li>Основной состав сборной Москвы по ИБ, 2026</li>
-    </ul>
-  </div>
-  <div class="mxw"><div class="mx"></div><div class="cap">столбцы перемешиваются</div></div>
-</section>
-
-<div class="ar"><svg viewBox="0 0 24 60"><line x1="12" y1="0" x2="12" y2="46"/><path d="M4 42L12 56L20 42Z" fill="#000"/></svg></div>
-
-<section class="blk" data-mx="5">
-  <div class="txt">
-    <span class="step">AddRoundKey</span>
-    <h2>Ссылки</h2>
-    <ul>
-      <li>GitHub: <a href="https://github.com/shazyyy48" target="_blank" rel="noopener">shazyyy48</a></li>
-    </ul>
-  </div>
-  <div class="mxw"><div class="mx"></div><div class="cap">⊕ ключ раунда 1</div></div>
-</section>
-
-<div class="ar"><svg viewBox="0 0 24 60"><line x1="12" y1="0" x2="12" y2="46"/><path d="M4 42L12 56L20 42Z" fill="#000"/></svg><span>ещё 9 раундов</span></div>
-
-<section class="blk" data-mx="6">
-  <div class="txt">
-    <span class="step">ciphertext</span>
-    <h2>Итог</h2>
-    <p class="ct" id="ct"></p>
-    <p class="grey">«shazyyy_NLNC_ctf» после 10 раундов шифрования AES-128</p>
-  </div>
-  <div class="mxw"><div class="mx"></div><div class="cap">plaintext → ciphertext</div></div>
-</section>
-
-<footer>shazyyy · NLNC</footer>
-</main>
-
-<script>
-/* ---------- real AES-128 ---------- */
-const SB=new Uint8Array(256);
-(function(){let p=1,q=1;const r=(x,n)=>((x<<n)|(x>>(8-n)))&255;
-do{p=(p^(p<<1)^(p&128?283:0))&255;q^=q<<1;q^=q<<2;q^=q<<4;q&=255;if(q&128)q^=9;
-SB[p]=q^r(q,1)^r(q,2)^r(q,3)^r(q,4)^99}while(p!==1);SB[0]=99})();
-const xt=a=>((a<<1)^(a&128?27:0))&255;
-const enc=s=>[...s].map(c=>c.charCodeAt(0));
-const KEY=enc("N0L0gs_N0Cr1me!!"),PT=enc("shazyyy_NLNC_ctf");
-const WK=[];for(let i=0;i<16;i+=4)WK.push(KEY.slice(i,i+4));
-for(let i=4,rc=1;i<44;i++){let t=WK[i-1].slice();
-if(i%4===0){t=[SB[t[1]]^rc,SB[t[2]],SB[t[3]],SB[t[0]]];rc=xt(rc)}
-WK.push(WK[i-4].map((b,j)=>b^t[j]))}
-const RK=r=>[].concat(WK[4*r],WK[4*r+1],WK[4*r+2],WK[4*r+3]);
-const ark=(s,r)=>{const k=RK(r);return s.map((b,i)=>b^k[i])};
-const sub=s=>s.map(b=>SB[b]);
-const shift=s=>s.map((_,i)=>{const c=i>>2,r=i&3;return s[((c+r)%4)*4+r]});
-const mix=s=>{const o=[];for(let c=0;c<4;c++){const[a,b,d,e]=s.slice(c*4,c*4+4);
-o.push(xt(a)^xt(b)^b^d^e,a^xt(b)^xt(d)^d^e,a^b^xt(d)^xt(e)^e,xt(a)^a^b^d^xt(e))}return o};
-
-/* states shown in each block: [from, to] */
-const s1=ark(PT,0),a=sub(s1),b=shift(a),c=mix(b),d=ark(c,1);
-let ct=d;for(let r=2;r<=10;r++){ct=shift(sub(ct));if(r<10)ct=mix(ct);ct=ark(ct,r)}
-const PAIRS=[[PT,PT,1],[PT,s1],[s1,a],[a,b],[b,c],[c,d],[PT,ct]];
-const hex=n=>n.toString(16).padStart(2,"0");
-document.getElementById("ct").textContent=ct.map(hex).join(" ");
-
-/* ---------- matrices ---------- */
-const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const M=[...document.querySelectorAll(".blk")].map((el,k)=>{
- const g=el.querySelector(".mx"),cells=[];
- for(let r=0;r<4;r++)for(let col=0;col<4;col++){const i=document.createElement("i");g.appendChild(i);cells[col*4+r]=i}
- const [from,to,chars]=PAIRS[k];
- const o={el,cells,from,to,chars,vis:false,off:k*350};
- draw(o,from);
- if(k>0&&!reduce)new IntersectionObserver(e=>{o.vis=e[0].isIntersecting}).observe(el);
- return o});
-function txt(o,v){return o.chars?String.fromCharCode(v):hex(v)}
-function draw(o,arr){arr.forEach((v,i)=>{o.cells[i].textContent=txt(o,v)})}
-const T=6000;
-function tick(now){
- for(const o of M){
-  if(!o.vis||o===M[0])continue;
-  const p=((now+o.off)%T)/T;
-  for(let i=0;i<16;i++){
-   const ch=o.from[i]!==o.to[i],cell=o.cells[i];let v=o.from[i],f=false;
-   if(p<.15){}
-   else if(p<.4){if(ch){v=(Math.random()*256)|0;f=true}}
-   else if(p<.5){v=o.to[i];f=ch}
-   else if(p<.88){v=o.to[i]}
-   else{if(ch){v=(Math.random()*256)|0;f=true}}
-   const t=hex(v);if(cell.textContent!==t)cell.textContent=t;
-   cell.classList.toggle("f",f)}
- }
- requestAnimationFrame(tick)}
-if(reduce)M.slice(1).forEach(o=>draw(o,o.to));else requestAnimationFrame(tick);
-</script>
+      function updateClock() {
+        const now = new Date();
+        document.getElementById('clock').textContent = now.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+      }
+      updateClock();
+      window.setInterval(updateClock, 30000);
+    })();
+  </script>
 </body>
 </html>
